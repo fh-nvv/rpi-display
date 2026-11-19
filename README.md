@@ -2,6 +2,10 @@
 
 Hier sind die Config-Files für ein Raspberry Pi (RPi) Display hinterlegt.
 
+## Betriebssystem
+
+Raspberry Pi OS 32-Bit (NICHT LITE!)
+
 ## Anleitung zum Aufsetzen eines RPi Display
 
 0. per SSH verbindung zu RPi aufbauen
@@ -115,3 +119,12 @@ sudo /root/create_wg_client.sh "display-pi-XX"
 ```
 
 4. Erstellte Wireguard Config auf das Raspberry Pi übertragen (copy-paste oder scp)
+
+
+# Troubleshooting
+
+## Relevante Logdateien
+
+1. /home/nvv/kiosk.log
+
+2. /home/nvv/firefox.log

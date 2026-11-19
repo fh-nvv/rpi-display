@@ -1,18 +1,24 @@
 #!/bin/bash
-xset -dpms # disable DPMS (Energy Star) features.
-xset s off # disable screen saver
-xset s noblank # don't blank the video device
+exec >> /home/nvv/kiosk.log 2>&1
+echo "$(date) Skript gestartet"
+
+xset -dpms
+xset s off
+xset s noblank
 unclutter &
 matchbox-window-manager &
-#openbox
+
 while true; do
-  if sudo ping -c 1 -w 180 nvv.de | grep -o "time"; then
-    if ps -a | grep -o "firefox"; then
-                        sleep 90
-                else
-                        firefox --kiosk "DISPLAY_URL" & disown
-                fi
-        else
-                sleep 10;
-        fi
+  if ping -c 1 -W 5 nvv.de > /dev/null; then
+    if pgrep -x firefox-esr > /dev/null || pgrep -x firefox > /dev/null; then
+      sleep 90
+    else
+      echo "$(date) starte firefox"
+      firefox "DISPLAY_URL" --kiosk --private-window >> /home/nvv/firefox.log 2>&1 &
+      sleep 30
+    fi
+  else
+    echo "$(date) kein Netz"
+    sleep 10
+  fi
 done
