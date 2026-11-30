@@ -1,7 +1,14 @@
 #!/bin/bash
-export DISPLAY=:0.0
-rm "screenshot.png"
-scrot -m "screenshot.png"
-/usr/sbin/ifconfig wg6 | grep 'inet' > /home/nvv/message.txt
-/usr/sbin/ifconfig eth0 | grep 'inet' >> /home/nvv/message.txt
-mpack -s $HOSTNAME -d /home/nvv/message.txt /home/nvv/screenshot.png auskunft@nvv.de
+export DISPLAY=:0
+export XAUTHORITY=$(ps -C Xorg -o args= | grep -o '\-auth [^ ]*' | awk '{print $2}')
+
+cd /home/nvv || exit 1
+rm -f screenshot.png
+grim -t png screenshot.png || exit 1
+
+{
+  /usr/sbin/ifconfig wg6 | grep 'inet'
+  /usr/sbin/ifconfig eth0 | grep 'inet'
+} > message.txt
+
+mpack -s "$HOSTNAME" -d message.txt screenshot.png auskunft@nvv.de

@@ -1,22 +1,21 @@
 #!/bin/bash
 sudo apt update
 sudo apt dist-upgrade -y
-sudo apt install firefox firefox-l10n-de x11-xserver-utils unclutter matchbox-window-manager wireguard xdotool openbox xserver-xorg mosquitto-clients xinit scrot mpack ssmtp resolvconf raindrop -y
+sudo apt install firefox firefox-l10n-de wireguard openbox mosquitto-clients mpack ssmtp resolvconf raindrop wtype -y
 
-# adds startup scripts to bash
-echo "
-#NVV Start & Stop:
-temp=\$(tty);
+# Autostart für NVV unter labwc (Wayland)
+mkdir -p ~/.config/labwc
+if [ ! -f ~/.config/labwc/autostart ]; then
+    cp /etc/xdg/labwc/autostart ~/.config/labwc/autostart 2>/dev/null || touch ~/.config/labwc/autostart
+fi
+grep -q 'nvv-start' ~/.config/labwc/autostart || cat >> ~/.config/labwc/autostart <<'EOF'
 
-if [ \${temp:5} == \"tty1\" ]; then
-    /home/nvv/mqtt.sh & disown;
-    sudo /home/nvv/startAnzeige.sh;
-else
-    echo "NVV System";
-fi" >> .bashrc
+# nvv-start
+/home/nvv/mqtt.sh &
+/home/nvv/kiosk-wayland.sh &
+EOF
 
 # swaps placeholders for values in display.conf
-
 display_name_param=$1
 
 # formats the url, & is used in regex
