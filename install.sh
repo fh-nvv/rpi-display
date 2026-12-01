@@ -15,6 +15,7 @@ grep -q 'nvv-start' ~/.config/labwc/autostart || cat >> ~/.config/labwc/autostar
 /home/nvv/kiosk-wayland.sh &
 EOF
 
+# Ersetzt das Cursor-Theme mit einem leeren Cursor-Theme
 mkdir -p ~/.config/labwc
 grep -q XCURSOR_THEME ~/.config/labwc/environment 2>/dev/null || echo "XCURSOR_THEME=blank" >> ~/.config/labwc/environment
 

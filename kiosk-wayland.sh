@@ -11,7 +11,7 @@ while true; do
       sleep 90
     else
       echo "$(date) starte firefox"
-      firefox --kiosk --private-window "DISPLAY_URL" >> /home/nvv/firefox.log 2>&1 &
+      firefox --profile /home/nvv/kiosk-profile --kiosk --private-window "DISPLAY_URL" >> /home/nvv/firefox.log 2>&1 &
       sleep 30
     fi
   else
