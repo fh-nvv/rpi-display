@@ -7,7 +7,7 @@ echo "$(date) Skript gestartet"
 
 while true; do
   if ping -c 1 -W 5 nvv.de > /dev/null; then
-    if pgrep -x firefox > /dev/null || pgrep -x firefox > /dev/null; then
+    if pgrep -x firefox > /dev/null; then
       sleep 90
     else
       echo "$(date) starte firefox"

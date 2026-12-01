@@ -15,6 +15,9 @@ grep -q 'nvv-start' ~/.config/labwc/autostart || cat >> ~/.config/labwc/autostar
 /home/nvv/kiosk-wayland.sh &
 EOF
 
+mkdir -p ~/.config/labwc
+grep -q XCURSOR_THEME ~/.config/labwc/environment 2>/dev/null || echo "XCURSOR_THEME=blank" >> ~/.config/labwc/environment
+
 # swaps placeholders for values in display.conf
 display_name_param=$1
 
@@ -22,5 +25,4 @@ display_name_param=$1
 display_url_param=$(echo "$2" | sed 's|&|\\&|g')
 
 sed -i "s|DISPLAY_NAME|$display_name_param|g" check_refresh.sh
-sed -i "s|DISPLAY_URL|$display_url_param|g" anzeige.sh
-sed -i "s|DISPLAY_URL|$display_url_param|g" anzeige_systemd.sh
+sed -i "s|DISPLAY_URL|$display_url_param|g" kiosk-wayland.sh
